@@ -45,7 +45,6 @@
     --sidebar-border: 220 15% 15%;
     --sidebar-ring: 200 80% 55%;
 
-    /* Custom tokens */
     --glass: 220 18% 12%;
     --glass-border: 220 15% 22%;
     --slide-bg: 220 18% 9%;
@@ -97,15 +96,11 @@
     @apply inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary/10 border border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-medium text-xs md:text-sm;
   }
 
-  /* ── Dashboard layout helpers ─────────────────────────────── */
-
-  /* Full viewport height using dynamic viewport unit (handles mobile browser chrome) */
   .dashboard-root {
     height: 100dvh;
     overflow: hidden;
   }
 
-  /* Fixed-height header */
   .dashboard-header {
     height: 52px;
     flex-shrink: 0;
@@ -114,7 +109,6 @@
     .dashboard-header { height: 60px; }
   }
 
-  /* Body fills exactly what's left after the header */
   .dashboard-body {
     height: calc(100dvh - 52px);
     overflow: hidden;
@@ -123,11 +117,16 @@
     .dashboard-body { height: calc(100dvh - 60px); }
   }
 
-  /* ── Slide canvas ─────────────────────────────────────────── */
-  /*
-    Mobile  : fills the available flex space (w-full h-full), no forced ratio.
-    Desktop : 16:9 aspect-ratio, capped by both max-width and the container height.
-  */
+  .mobile-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    border-top: 1px solid hsl(var(--border));
+    background: hsl(var(--background));
+    flex-shrink: 0;
+  }
+
   .slide-canvas {
     position: relative;
     border-radius: 0.75rem;
@@ -135,17 +134,17 @@
     background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
     box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.6);
-    /* Mobile: fill the whole flex area */
     width: 100%;
     height: 100%;
+    border-radius: 0;
+    border: none;
   }
   @media (min-width: 768px) {
     .slide-canvas {
       border-radius: 1rem;
-      /* Desktop: maintain 16:9, shrink if container height is the constraint */
+      border: 1px solid hsl(var(--border));
       height: auto;
       aspect-ratio: 16 / 9;
-      /* Width is 100% but never taller than the available container height */
       width: min(100%, calc(var(--canvas-area-h, 100vh) * (16 / 9)));
       max-width: 1280px;
     }
@@ -161,13 +160,11 @@
   }
 }
 
-/* Mobile: slide up from bottom */
 @keyframes slideIn {
   from { opacity: 0; transform: translateY(40px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Desktop: slide in from right */
 @media (min-width: 640px) {
   @keyframes slideIn {
     from { opacity: 0; transform: translateX(40px); }

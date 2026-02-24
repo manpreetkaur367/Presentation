@@ -53,7 +53,6 @@ const SlideRenderer = ({ slideId, onViewMore }: SlideRendererProps) => {
     case 2:
       return (
         <div className="h-full flex flex-col p-4 sm:p-6 md:p-8 lg:p-10 animate-fade-slide overflow-hidden">
-          {/* Header */}
           <div className="mb-3 md:mb-5 shrink-0">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] md:text-xs font-medium mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -63,7 +62,6 @@ const SlideRenderer = ({ slideId, onViewMore }: SlideRendererProps) => {
             <p className="text-muted-foreground mt-0.5 text-xs md:text-sm">Web Development & Design Expertise</p>
           </div>
 
-          {/* Skill cards */}
           <div className="grid grid-cols-3 gap-2 md:gap-3 flex-1 min-h-0">
             {[
               { icon: Code,      label: "HTML/CSS/JS",  desc: "Core web technologies", level: 90 },
@@ -79,15 +77,11 @@ const SlideRenderer = ({ slideId, onViewMore }: SlideRendererProps) => {
                            hover:border-emerald-500/40 hover:shadow-emerald-500/10 hover:shadow-lg
                            hover:-translate-y-0.5 transition-all duration-300 group overflow-hidden"
               >
-                {/* Icon bubble */}
                 <div className="w-8 h-8 md:w-11 md:h-11 rounded-xl bg-emerald-500/10 group-hover:bg-emerald-500/20 flex items-center justify-center transition-colors shrink-0">
                   <skill.icon className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
                 </div>
-                {/* Label */}
                 <span className="font-semibold text-[10px] sm:text-xs md:text-sm text-foreground leading-tight">{skill.label}</span>
-                {/* Description — hidden on xs */}
                 <span className="text-[9px] md:text-[11px] text-muted-foreground leading-tight hidden sm:block">{skill.desc}</span>
-                {/* Progress bar */}
                 <div className="w-full mt-auto">
                   <div className="flex justify-between items-center mb-0.5 hidden md:flex">
                     <span className="text-[9px] text-muted-foreground">Proficiency</span>
@@ -225,7 +219,6 @@ const SlideRenderer = ({ slideId, onViewMore }: SlideRendererProps) => {
     case 6:
       return (
         <div className="h-full flex flex-col p-4 sm:p-6 md:p-8 lg:p-10 animate-fade-slide overflow-hidden">
-          {/* Header */}
           <div className="mb-3 md:mb-5 shrink-0">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] md:text-xs font-medium mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
@@ -235,7 +228,6 @@ const SlideRenderer = ({ slideId, onViewMore }: SlideRendererProps) => {
             <p className="text-muted-foreground mt-0.5 text-xs md:text-sm">Web Development Focus</p>
           </div>
 
-          {/* Skill cards */}
           <div className="grid grid-cols-3 gap-2 md:gap-3 flex-1 min-h-0">
             {[
               { icon: Code,       label: "HTML/CSS/JS",  desc: "Frontend fundamentals", level: 88 },
@@ -251,15 +243,11 @@ const SlideRenderer = ({ slideId, onViewMore }: SlideRendererProps) => {
                            hover:border-cyan-500/40 hover:shadow-cyan-500/10 hover:shadow-lg
                            hover:-translate-y-0.5 transition-all duration-300 group overflow-hidden"
               >
-                {/* Icon bubble */}
                 <div className="w-8 h-8 md:w-11 md:h-11 rounded-xl bg-cyan-500/10 group-hover:bg-cyan-500/20 flex items-center justify-center transition-colors shrink-0">
                   <skill.icon className="w-4 h-4 md:w-5 md:h-5 text-cyan-400" />
                 </div>
-                {/* Label */}
                 <span className="font-semibold text-[10px] sm:text-xs md:text-sm text-foreground leading-tight">{skill.label}</span>
-                {/* Description — hidden on xs */}
                 <span className="text-[9px] md:text-[11px] text-muted-foreground leading-tight hidden sm:block">{skill.desc}</span>
-                {/* Progress bar */}
                 <div className="w-full mt-auto">
                   <div className="flex justify-between items-center mb-0.5 hidden md:flex">
                     <span className="text-[9px] text-muted-foreground">Proficiency</span>
