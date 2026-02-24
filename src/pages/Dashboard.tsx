@@ -133,6 +133,14 @@ const Dashboard = () => {
 
             <div className="w-32" />
           </div>
+
+          {/* Progress Bar */}
+          <div className="h-1 w-full bg-muted shrink-0">
+            <div
+              className="h-full bg-primary rounded-r-full transition-all duration-500 ease-out"
+              style={{ width: `${((currentSlide + 1) / slides.length) * 100}%` }}
+            />
+          </div>
         </main>
       </div>
 
