@@ -205,19 +205,19 @@ const SlideDetailsModal = ({ slideId, isOpen, onClose }: SlideDetailsModalProps)
   const { title, content } = getContent();
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end" onClick={onClose}>
       <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
       <div
-        className="relative w-full max-w-md h-full bg-card border-l border-border shadow-2xl animate-slide-in overflow-y-auto"
+        className="relative w-full sm:w-[90vw] sm:max-w-md h-[85vh] sm:h-full bg-card rounded-t-2xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-border shadow-2xl animate-slide-in overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 bg-card/90 backdrop-blur-xl border-b border-border p-5 flex items-center justify-between z-10">
-          <h3 className="text-lg font-bold font-display text-foreground">{title}</h3>
-          <button onClick={onClose} className="control-btn">
+        <div className="sticky top-0 bg-card/90 backdrop-blur-xl border-b border-border px-4 py-4 sm:p-5 flex items-center justify-between z-10">
+          <h3 className="text-base sm:text-lg font-bold font-display text-foreground pr-2 leading-tight">{title}</h3>
+          <button onClick={onClose} className="control-btn shrink-0">
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-5">{content}</div>
+        <div className="p-4 sm:p-5">{content}</div>
       </div>
     </div>
   );

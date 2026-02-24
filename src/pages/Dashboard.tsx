@@ -81,81 +81,69 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <div className="h-screen bg-background flex flex-col overflow-hidden">
-      {/* Header */}
-      <header className="h-14 border-b border-border flex items-center justify-between px-3 md:px-5 shrink-0">
-        <div className="flex items-center gap-2 md:gap-3">
-          <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-primary/20 flex items-center justify-center">
-            <Presentation className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
+    <div className="dashboard-root bg-background flex flex-col">
+
+      {/* ════ HEADER ════════════════════════════════════════════ */}
+      <header className="dashboard-header border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0 gap-3">
+        {/* Logo */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-primary/20 flex items-center justify-center">
+            <Presentation className="w-4 h-4 text-primary" />
           </div>
-          <span className="font-display font-bold text-foreground text-base md:text-lg">Elexico</span>
+          <span className="font-display font-bold text-foreground text-base md:text-xl tracking-tight">Elexico</span>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="relative hidden sm:block">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              value={searchQuery}
-              onChange={(e) => handleSearch(e.target.value)}
-              placeholder="Search slides..."
-              className="glass-input pl-9 pr-4 py-1.5 text-xs w-32 md:w-48"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => handleSearch("")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                title="Clear search"
-              >
-                ×
-              </button>
-            )}
-          </div>
+
+        {/* Search */}
+        <div className="relative flex-1 max-w-[200px] sm:max-w-sm md:max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
+          <input
+            value={searchQuery}
+            onChange={(e) => handleSearch(e.target.value)}
+            placeholder="Search slides…"
+            className="glass-input pl-9 pr-7 py-1.5 text-xs sm:text-sm w-full"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => handleSearch("")}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground text-base leading-none"
+              aria-label="Clear search"
+            >×</button>
+          )}
+        </div>
+
+        {/* Desktop: slide counter badge */}
+        <div className="hidden md:flex items-center gap-1.5 shrink-0">
+          <span className="text-xs text-muted-foreground tabular-nums">
+            Slide <span className="text-foreground font-semibold">{currentSlide + 1}</span> of {slides.length}
+          </span>
         </div>
       </header>
 
-      <div className="flex flex-1 min-h-0">
-        {/* Mobile Slide Dots - visible only on mobile */}
-        <div className="md:hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-10 flex gap-1.5 bg-background/80 backdrop-blur-sm px-3 py-2 rounded-full border border-border">
-          {slides.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => goTo(idx)}
-              className={`w-2 h-2 rounded-full transition-all ${
-                currentSlide === idx 
-                  ? 'bg-primary w-6' 
-                  : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-              }`}
-              title={`Go to slide ${idx + 1}`}
-            />
-          ))}
-        </div>
-        
-        {/* Sidebar */}
-        <aside className="hidden md:block w-40 lg:w-52 border-r border-border p-2 lg:p-3 overflow-y-auto shrink-0 space-y-2">
+      {/* ════ BODY ══════════════════════════════════════════════ */}
+      <div className="dashboard-body flex min-h-0">
+
+        {/* ── SIDEBAR (desktop only) ──────────────────────────── */}
+        <aside className="hidden md:flex flex-col w-44 lg:w-56 border-r border-border shrink-0 overflow-y-auto p-2.5 gap-2">
           {filteredSlides.length === 0 ? (
-            <div className="text-center text-muted-foreground text-xs p-4">
-              No slides found
-            </div>
+            <p className="text-center text-muted-foreground text-xs py-6 px-2">No slides match your search</p>
           ) : (
             filteredSlides.map((slide) => {
               const idx = slides.findIndex(s => s.id === slide.id);
+              const isActive = currentSlide === idx;
               return (
                 <button
                   key={slide.id}
                   onClick={() => goTo(idx)}
-                  className={`w-full slide-thumbnail ${
-                    currentSlide === idx ? "slide-thumbnail-active" : ""
-                  }`}
+                  className={`w-full slide-thumbnail group ${isActive ? "slide-thumbnail-active" : ""}`}
                 >
-                  <div className={`aspect-video bg-gradient-to-br ${slide.gradient} p-2 lg:p-3 flex flex-col justify-between`}>
-                    <span className="text-[8px] lg:text-[10px] text-muted-foreground font-medium">
-                      {slide.person}
-                    </span>
-                    <div>
-                      <p className="text-[10px] lg:text-xs font-semibold text-foreground leading-tight">
-                        {slide.title}
-                      </p>
-                      <p className="text-[8px] lg:text-[9px] text-muted-foreground">{slide.subtitle}</p>
-                    </div>
+                  <div className={`aspect-video bg-gradient-to-br ${slide.gradient} p-2 flex flex-col items-center justify-center text-center gap-1`}>
+                    <p className="text-xs lg:text-sm font-semibold text-foreground leading-snug">{slide.title}</p>
+                    <p className="text-[10px] lg:text-xs text-muted-foreground leading-tight">{slide.subtitle}</p>
+                  </div>
+                  {/* slide number badge */}
+                  <div className={`absolute top-1 right-1 w-4 h-4 rounded-full text-[8px] font-bold flex items-center justify-center transition-all
+                    ${isActive ? 'bg-primary text-primary-foreground' : 'bg-background/60 text-muted-foreground opacity-0 group-hover:opacity-100'}`}>
+                    {idx + 1}
                   </div>
                 </button>
               );
@@ -163,12 +151,18 @@ const Dashboard = () => {
           )}
         </aside>
 
-        {/* Main Canvas */}
-        <main className="flex-1 flex flex-col min-h-0">
-          <div className="flex-1 flex items-center justify-center p-2 md:p-4 lg:p-6 overflow-hidden">
+        {/* ── MAIN AREA ───────────────────────────────────────── */}
+        <main className="flex-1 flex flex-col min-h-0 overflow-hidden">
+
+          {/* Slide canvas */}
+          <div className="flex-1 min-h-0 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-hidden">
             <div
-              className="w-full max-w-5xl aspect-video bg-card rounded-lg md:rounded-2xl border border-border shadow-2xl overflow-hidden relative"
-              style={{ transform: `scale(${zoom})`, transition: "transform 0.3s ease" }}
+              className="slide-canvas"
+              style={{
+                transform: `scale(${zoom})`,
+                transformOrigin: 'center center',
+                transition: 'transform 0.3s cubic-bezier(0.16,1,0.3,1)',
+              }}
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${slides[currentSlide].gradient}`} />
               <div className="relative h-full" key={currentSlide}>
@@ -177,61 +171,86 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {/* Control Bar */}
-          <div className="border-t border-border px-2 md:px-5 py-2 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-0.5 md:gap-1">
-              <button onClick={() => setZoom(z => Math.min(z + 0.1, 1.5))} className="control-btn hidden sm:flex" title="Zoom In">
+          {/* Mobile: dot indicators */}
+          <div className="md:hidden flex justify-center items-center gap-1.5 py-2 shrink-0 px-4">
+            {slides.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => goTo(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  currentSlide === idx
+                    ? 'bg-primary w-6'
+                    : 'w-1.5 bg-muted-foreground/25 hover:bg-muted-foreground/50'
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* ── CONTROL BAR ─────────────────────────────────────── */}
+          <div className="border-t border-border px-3 md:px-5 py-2 flex items-center justify-between shrink-0">
+
+            {/* Left cluster: zoom + step arrows + export */}
+            <div className="flex items-center gap-0.5">
+              <button onClick={() => setZoom(z => Math.min(z + 0.1, 2))} className="control-btn hidden sm:flex" title="Zoom In">
                 <ZoomIn className="w-4 h-4" />
               </button>
-              <button onClick={() => setZoom(z => Math.max(z - 0.1, 0.5))} className="control-btn hidden sm:flex" title="Zoom Out">
+              <button onClick={() => setZoom(z => Math.max(z - 0.1, 0.3))} className="control-btn hidden sm:flex" title="Zoom Out">
                 <ZoomOut className="w-4 h-4" />
               </button>
               <button onClick={() => setZoom(1)} className="control-btn hidden sm:flex" title="Reset Zoom">
                 <RotateCcw className="w-4 h-4" />
               </button>
-              <div className="w-px h-5 bg-border mx-1 hidden sm:block" />
-              <button onClick={() => goTo(currentSlide - 1)} className="control-btn" title="Previous Slide">
-                <ArrowUp className="w-3.5 h-3.5 md:w-4 md:h-4" />
+              <div className="w-px h-4 bg-border mx-1 hidden sm:block" />
+              <button onClick={() => goTo(currentSlide - 1)} disabled={currentSlide === 0} className="control-btn disabled:opacity-30" title="Step back">
+                <ArrowUp className="w-4 h-4" />
               </button>
-              <button onClick={() => goTo(currentSlide + 1)} className="control-btn" title="Next Slide">
-                <ArrowDown className="w-3.5 h-3.5 md:w-4 md:h-4" />
+              <button onClick={() => goTo(currentSlide + 1)} disabled={currentSlide === slides.length - 1} className="control-btn disabled:opacity-30" title="Step forward">
+                <ArrowDown className="w-4 h-4" />
               </button>
-              <div className="w-px h-5 bg-border mx-1 hidden md:block" />
-              <button onClick={() => window.print()} className="control-btn hidden md:flex" title="Export PDF">
+              <div className="w-px h-4 bg-border mx-1 hidden md:block" />
+              <button onClick={() => window.print()} className="control-btn hidden md:flex" title="Export / Print">
                 <Download className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Navigation */}
-            <div className="flex items-center gap-1 md:gap-3">
+            {/* Centre: Prev / counter / Next */}
+            <div className="flex items-center gap-2 md:gap-3">
               <button
                 onClick={() => goTo(currentSlide - 1)}
                 disabled={currentSlide === 0}
-                className="nav-btn disabled:opacity-30 disabled:cursor-not-allowed text-xs md:text-sm px-2 py-1.5 md:px-4 md:py-2"
+                className="nav-btn disabled:opacity-30 disabled:cursor-not-allowed px-2.5 py-1.5 md:px-4 md:py-2 text-xs md:text-sm"
               >
-                <ChevronLeft className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                <ChevronLeft className="w-4 h-4" />
                 <span className="hidden sm:inline">Prev</span>
               </button>
-              <span className="text-[10px] md:text-sm text-muted-foreground font-medium min-w-[60px] md:min-w-[90px] text-center">
-                {currentSlide + 1}/{slides.length}
+
+              <span className="text-xs md:text-sm text-muted-foreground font-medium tabular-nums whitespace-nowrap select-none">
+                {currentSlide + 1} <span className="text-border">/</span> {slides.length}
               </span>
+
               <button
                 onClick={() => goTo(currentSlide + 1)}
                 disabled={currentSlide === slides.length - 1}
-                className="nav-btn disabled:opacity-30 disabled:cursor-not-allowed text-xs md:text-sm px-2 py-1.5 md:px-4 md:py-2"
+                className="nav-btn disabled:opacity-30 disabled:cursor-not-allowed px-2.5 py-1.5 md:px-4 md:py-2 text-xs md:text-sm"
               >
                 <span className="hidden sm:inline">Next</span>
-                <ChevronRight className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="w-0 md:w-32" />
+            {/* Right: zoom level pill (desktop) */}
+            <div className="hidden md:flex items-center">
+              <span className="text-[11px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full tabular-nums">
+                {Math.round(zoom * 100)}%
+              </span>
+            </div>
           </div>
 
-          {/* Progress Bar */}
-          <div className="h-1 w-full bg-muted shrink-0">
+          {/* Progress bar */}
+          <div className="h-0.5 w-full bg-muted shrink-0">
             <div
-              className="h-full bg-primary rounded-r-full transition-all duration-500 ease-out"
+              className="h-full bg-primary transition-all duration-500 ease-out"
               style={{ width: `${((currentSlide + 1) / slides.length) * 100}%` }}
             />
           </div>
