@@ -103,7 +103,7 @@ const Dashboard = () => {
                 <ArrowDown className="w-4 h-4" />
               </button>
               <div className="w-px h-5 bg-border mx-1" />
-              <button className="control-btn" title="Export PDF">
+              <button onClick={() => window.print()} className="control-btn" title="Export PDF">
                 <Download className="w-4 h-4" />
               </button>
             </div>
